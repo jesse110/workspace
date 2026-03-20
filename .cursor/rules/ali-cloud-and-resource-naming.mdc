@@ -1,0 +1,10 @@
+---
+description: Alibaba Cloud/resource naming style
+globs: docker-compose.yml
+alwaysApply: false
+---
+# 资源命名（贴近阿里云常见习惯）
+- 尽量使用小写英文字母与 `-`（kebab-case），避免大写与空格。
+- 避免使用中文/特殊字符作为 service/container/repo 等标识符。
+- 容器名/服务名语义清晰，能一眼看出用途（例如 `library-mysql`、`bookshop-backend`）。
+

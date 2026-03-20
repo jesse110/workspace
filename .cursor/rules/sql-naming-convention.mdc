@@ -1,0 +1,13 @@
+---
+description: SQL schema naming convention
+globs: backend/src/main/resources/db/**/*.{sql,SQL}
+alwaysApply: false
+---
+# SQL 命名规范（贴近阿里数据库命名习惯）
+- 表名：全小写单词用下划线分隔（如 `cart_items`、`order_items`）
+- 列名：全小写下划线分隔（如 `created_at`、`updated_at`）
+- 主键/外键约定：
+  - 主键字段通常用 `id`
+  - 外键列用 `{parent}_id`（如 `order_id`）
+- 索引命名：`idx_{table}_{column}` 或 `idx_{table}_{columns...}`
+

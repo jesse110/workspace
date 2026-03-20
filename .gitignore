@@ -1,0 +1,13 @@
+# Keep qoder and trace directories out of uploads (per request)
+qoder/
+trace/
+
+# Avoid uploading local cache artifacts (e.g. large installers)
+.cache/
+
+# Never upload any nested git metadata (e.g. backend/.git)
+**/.git/
+
+# Temporary nested-git backup dir (used during packaging)
+**/.git_backup/
+

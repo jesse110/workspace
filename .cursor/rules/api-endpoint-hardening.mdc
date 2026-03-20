@@ -1,0 +1,11 @@
+---
+description: API endpoint hardening (validation + safe behavior)
+globs: backend/src/main/java/com/example/library/api/**/*.java
+alwaysApply: false
+---
+# API 安全与鲁棒性
+- Controller 入参必须使用 `@Valid` + Bean Validation（DTO 上的 `@NotNull/@NotBlank/@Email/@Size/@Min` 等）。
+- 对于 URL path 变量/Query 参数：必须校验类型范围；不要把原样字符串转为业务含义。
+- 不要允许用户控制“文件路径/命令参数/数据库片段/排序字段”等敏感动态行为；需要动态逻辑时使用白名单映射。
+- 统一错误语义：抛出业务异常（如 `BadRequestException/NotFoundException`），不要把内部异常栈或敏感信息直接返回给客户端。
+

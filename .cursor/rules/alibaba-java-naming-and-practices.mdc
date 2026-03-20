@@ -1,0 +1,20 @@
+---
+description: Alibaba Java coding + naming conventions
+globs: backend/src/main/java/**/*.java
+alwaysApply: false
+---
+# 命名规范（阿里巴巴 Java 风格）
+- 包名：全小写，按反域名，例如 `com.example.project`
+- 类名/接口名：`UpperCamelCase`（首字母大写）
+- 方法名：`lowerCamelCase`
+- 字段/变量：`lowerCamelCase`
+- 常量：`UPPER_SNAKE_CASE`
+- 迭代变量：`i/j/k` 或含义明确的短名，不要用无意义缩写（除常见如 `id`）
+- 测试类名：以 `*Test` 结尾；测试方法以语义化动词开头（如 `should...` / `when..._then...`）
+
+# 代码实践
+- 对外接口（Controller）的入参必须 `@Valid` 校验；DTO 字段使用 Bean Validation 注解。
+- Service 层方法尽量保持原子性与清晰的返回/异常语义；异常使用现有业务异常（如 `BadRequestException/NotFoundException`）。
+- 需要事务：优先使用 `@Transactional`，只读使用 `readOnly = true`。
+- 避免魔法数字；将常量抽取为常量或用明确变量名表达意图。
+

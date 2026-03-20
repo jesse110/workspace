@@ -1,0 +1,11 @@
+---
+description: XSS safe rendering + output encoding
+globs: frontend/**/*.{js,ts,tsx,jsx,vue,html,htm}
+alwaysApply: false
+---
+# XSS 防护
+- 不把不可信输入直接拼到 HTML/attribute/URL/JS 字符串中（例如 `innerHTML`、`v-html`、`<script>` 拼接）。
+- 前端渲染时使用框架默认转义；需要展示富文本时使用白名单过滤并避免输出到危险上下文。
+- 后端如果生成 HTML（例如二维码页），页面中的动态数据需要转义；避免把原始入参写入 HTML/JS 上下文。
+- 所有 URL/跳转路径不要直接拼接用户输入；需要时对路径做校验（只允许相对路径或白名单前缀）。
+

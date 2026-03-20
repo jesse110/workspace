@@ -1,0 +1,12 @@
+---
+description: SQL injection + safe data access
+globs: backend/src/main/resources/db/**/*.{sql,SQL}
+alwaysApply: false
+---
+# SQL 安全要求
+- SQL 迁移脚本仅用于 schema/seed；不接受外部输入，不要把动态拼接的内容写进 SQL。
+- 对于应用代码里的查询：禁止用字符串拼接构造 SQL/JPQL；必须使用参数绑定。
+- 若必须使用原生 SQL：
+  - 使用 `?`/`:` 参数占位并绑定参数
+  - 禁止把用户输入直接拼接到 where / order by / limit 等子句
+

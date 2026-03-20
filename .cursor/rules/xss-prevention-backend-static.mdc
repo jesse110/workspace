@@ -1,0 +1,10 @@
+---
+description: XSS prevention for backend static templates
+globs: backend/src/main/resources/static/**/*.{html,htm}
+alwaysApply: false
+---
+# 后端生成/返回 HTML 时的 XSS 防护
+- HTML 中的动态数据必须进行上下文相关转义（元素内容/属性/URL/JS 字符串分别不同转义规则）。
+- 避免把用户输入直接写入 `<script>`、`on*` 事件属性、`style` 或不受控的 HTML 片段。
+- 对 URL/链接的拼接要进行校验与编码，禁止引入 `javascript:` 等危险 scheme。
+
